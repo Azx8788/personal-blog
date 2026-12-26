@@ -33,6 +33,54 @@
     </footer>
   </article>
 
+  {{ if ne .Params.comments false }}
+  <section class="comments" id="comments">
+    <h2 class="comments-title">评论</h2>
+    <p class="comments-note">用 GitHub 账号登录后可以评论；不登录也能看，只是不能发。</p>
+    {{ with site.Params.giscus }}
+      {{ if and .repoId .categoryId }}
+      <div class="giscus"></div>
+      <script src="https://giscus.app/client.js"
+              data-repo="{{ .repo }}"
+              data-repo-id="{{ .repoId }}"
+              data-category="{{ .category }}"
+              data-category-id="{{ .categoryId }}"
+              data-mapping="{{ .mapping | default "pathname" }}"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="top"
+              data-theme="preferred_color_scheme"
+              data-lang="zh-CN"
+              data-loading="lazy"
+              crossorigin="anonymous" async>
+      </script>
+      <script>
+        (() => {
+          const setTheme = () => {
+            const frame = document.querySelector("iframe.giscus-frame");
+            if (!frame) return;
+            const dark = document.documentElement.dataset.theme === "dark";
+            frame.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: dark ? "dark" : "light" } } },
+              "https://giscus.app"
+            );
+          };
+          const btn = document.getElementById("theme-toggle");
+          if (btn) btn.addEventListener("click", () => setTimeout(setTheme, 150));
+          window.addEventListener("message", (e) => {
+            if (e.origin === "https://giscus.app" && e.data && e.data.giscus) setTheme();
+          });
+          setTheme();
+        })();
+      </script>
+      {{ else }}
+      <p class="small-note">评论组件还没配置。</p>
+      {{ end }}
+    {{ end }}
+  </section>
+  {{ end }}
+
   {{ with .TableOfContents }}
   {{ if ne . "<nav id=\"TableOfContents\"></nav>" }}
   <aside class="toc toc-aside" aria-label="文章目录">

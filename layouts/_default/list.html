@@ -5,7 +5,8 @@
   {{ with .Content }}<div class="lead prose">{{ . }}</div>{{ end }}
 </section>
 <div class="post-list">
-  {{ range .Pages.ByDate.Reverse }}
+  {{ $visible := where .Pages "Params.hidden" "ne" true }}
+  {{ range $visible.ByDate.Reverse }}
     {{ partial "post-item.html" . }}
   {{ end }}
 </div>

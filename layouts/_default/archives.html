@@ -1,11 +1,12 @@
 {{ define "main" }}
+{{ $visible := where (where site.RegularPages "Type" "posts") "Params.hidden" "ne" true }}
 <section class="hero">
   <p class="kicker">ARCHIVE</p>
   <h1>归档</h1>
-  <p class="lead">按时间倒序排列，共 {{ len (where site.RegularPages "Type" "posts") }} 篇。</p>
+  <p class="lead">按时间倒序排列，共 {{ len $visible }} 篇。</p>
 </section>
 
-{{ range (where site.RegularPages "Type" "posts").ByDate.Reverse.GroupByDate "2006" }}
+{{ range $visible.ByDate.Reverse.GroupByDate "2006" }}
 <section class="archive-year">
   <h2>{{ .Key }}</h2>
   <ul>

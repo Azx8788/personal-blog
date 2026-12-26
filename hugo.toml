@@ -17,6 +17,13 @@ summaryLength = 40
   # 主页项目墙里置顶的仓库名，按顺序显示
   pinned = ["opencode-plus", "AutoClicker", "BiliTerminal-RE", "LanDrop"]
 
+[params.giscus]
+  repo = "Azx8788/personal-blog"
+  repoId = "R_kgDOUfAG4Q"
+  category = "Announcements"
+  categoryId = "DIC_kwDOUfAG4c4DObK0"
+  mapping = "pathname"
+
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 

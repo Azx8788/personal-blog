@@ -1,4 +1,8 @@
 {{ define "main" }}
+{{ $posts := where site.RegularPages "Type" "posts" }}
+{{ $visible := where $posts "Params.hidden" "ne" true }}
+{{ $pinned := where $visible "Params.pin" true }}
+{{ $rest := where $visible "Params.pin" "ne" true }}
 <section class="hero">
   <p class="kicker">BLOG <span>/</span> 随笔与折腾记录</p>
   <h1>{{ site.Title }}</h1>
@@ -11,12 +15,11 @@
 
 <div class="section-head">
   <h2>最新文章</h2>
-  <a class="more" href="/archives/">全部 {{ len (where site.RegularPages "Type" "posts") }} 篇 →</a>
+  <a class="more" href="/archives/">全部 {{ len $visible }} 篇 →</a>
 </div>
 <div class="post-list">
-  {{ range first 5 (where site.RegularPages "Type" "posts").ByDate.Reverse }}
-    {{ partial "post-item.html" . }}
-  {{ end }}
+  {{ range $pinned.ByDate.Reverse }}{{ partial "post-item.html" . }}{{ end }}
+  {{ range first 3 $rest.ByDate.Reverse }}{{ partial "post-item.html" . }}{{ end }}
 </div>
 
 {{ $repos := dict }}

@@ -293,3 +293,17 @@ main { padding-block: clamp(48px, 9vw, 88px); }
 }
 
 .repo-release { color: var(--accent); }
+
+/* 置顶标记 */
+.pin {
+  margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+  font-size: 10px; color: var(--accent); background: var(--accent-soft);
+}
+
+/* 评论区 */
+.comments { margin: 56px auto 0; max-width: 68ch; }
+.comments-title {
+  font-family: var(--font-serif); font-size: 18px; font-weight: 600;
+  margin: 0 0 6px; letter-spacing: -.02em;
+}
+.comments-note { margin: 0 0 18px; color: var(--tertiary); font-size: 12px; }

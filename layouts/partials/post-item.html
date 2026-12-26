@@ -1,6 +1,6 @@
 <article class="post-item">
   <a class="post-link" href="{{ .RelPermalink }}">
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ if .Params.pin }} <span class="pin">置顶</span>{{ end }}
     <h2>{{ .Title }}</h2>
     {{ with .Summary }}<p>{{ . | plainify | truncate 90 }}</p>{{ end }}
   </a>
