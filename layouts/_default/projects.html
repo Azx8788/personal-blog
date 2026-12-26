@@ -26,6 +26,7 @@
       <span class="repo-desc">{{ .description | default "暂无简介" }}</span>
       <span class="repo-meta">
         {{ with .language }}{{ . }} · {{ end }}更新 {{ substr .pushed_at 0 10 }} · ★{{ .stargazers_count }}
+        {{ with .release }} · <span class="repo-release">{{ .tag }}{{ with .published_at }} · {{ . }}{{ end }}</span>{{ end }}
       </span>
     </a>
   </li>

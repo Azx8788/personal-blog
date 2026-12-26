@@ -1,18 +1,20 @@
 {
-  "updated": "2026-12-26 14:36 UTC",
+  "updated": "2026-12-26 14:48 UTC",
   "repos": [
     {
       "name": "personal-blog",
       "html_url": "https://github.com/Azx8788/personal-blog",
       "description": "个人博客",
       "language": "CSS",
-      "pushed_at": "2026-12-26T14:21:36Z",
+      "pushed_at": "2026-12-26T14:41:39Z",
+      "updated_at": "2026-12-26T14:21:39Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": false,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "opencode-Go",
@@ -20,12 +22,14 @@
       "description": "OpenCode Plus Native (com.azx8788.opencode.go) - Kotlin Multiplatform + Compose successor",
       "language": "Kotlin",
       "pushed_at": "2026-12-26T13:25:07Z",
+      "updated_at": "2026-12-26T12:23:10Z",
       "stargazers_count": 1,
       "forks_count": 0,
       "archived": false,
       "fork": false,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "opencode-plus",
@@ -33,6 +37,7 @@
       "description": "OpenCode Plus — Android-only (arm64) coding-agent client: Claude Code, Codex, Gemini, OpenCode and more run inside a Linux the app installs itself. A trimmed derivative of OpenCode Mobile; no desktop builds, no release tooling it does not run.",
       "language": "Dart",
       "pushed_at": "2026-12-25T17:34:49Z",
+      "updated_at": "2026-12-23T15:30:09Z",
       "stargazers_count": 3,
       "forks_count": 0,
       "archived": false,
@@ -48,7 +53,13 @@
         "gemini-cli",
         "opencode",
         "proot"
-      ]
+      ],
+      "release": {
+        "tag": "v4.1.9+75",
+        "name": "OpenCode Plus 4.1.9+75",
+        "published_at": "2026-12-25",
+        "url": "https://github.com/Azx8788/opencode-plus/releases/tag/v4.1.9%2B75"
+      }
     },
     {
       "name": "opencode-plus-refactor",
@@ -56,6 +67,7 @@
       "description": "OpenCode Plus 分层重构版：模块依赖守卫 + Dart↔Kotlin 契约单一化 + strict-casts 清零。行为不变，843 测试全绿。",
       "language": "Dart",
       "pushed_at": "2026-12-09T13:05:48Z",
+      "updated_at": "2026-12-09T13:04:49Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
@@ -71,7 +83,8 @@
         "opencode",
         "refactoring",
         "static-analysis"
-      ]
+      ],
+      "release": null
     },
     {
       "name": "BiliTerminal-RE",
@@ -79,12 +92,14 @@
       "description": "哔哩终端复活版-加了超多功能 #哔哩终端 #biliterminal #BiliClient",
       "language": "Kotlin",
       "pushed_at": "2026-12-05T04:02:40Z",
+      "updated_at": "2026-11-29T07:14:03Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "opencode-mobile-next",
@@ -92,12 +107,14 @@
       "description": "Run Claude Code and OpenCode on your Android phone, no computer needed. Or follow and steer agents on your computer: live sessions, tool approvals and diffs.",
       "language": "Dart",
       "pushed_at": "2026-11-14T02:49:45Z",
+      "updated_at": "2026-10-30T13:10:50Z",
       "stargazers_count": 1,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "legado",
@@ -105,12 +122,14 @@
       "description": "Legado 3.0 Book Reader with powerful controls & full functions❤️阅读3.0, 阅读是一款可以自定义来源阅读网络内容的工具，为广大网络文学爱好者提供一种方便、快捷舒适的试读体验。",
       "language": "Kotlin",
       "pushed_at": "2026-10-28T12:43:40Z",
+      "updated_at": "2026-10-19T16:06:46Z",
       "stargazers_count": 2,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "numAi5",
@@ -118,12 +137,14 @@
       "description": "numAi5 — Android 5+ multi-provider AI chat assistant (thinking levels Low/Default/High/MAX, per-turn model locking, vision). Based on numAi.",
       "language": "Java",
       "pushed_at": "2026-10-26T14:39:47Z",
+      "updated_at": "2026-10-22T12:01:23Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": false,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "LanDrop",
@@ -131,12 +152,19 @@
       "description": "局域网文件传输 - 兼容 Android 4.4",
       "language": "Java",
       "pushed_at": "2026-10-25T15:23:37Z",
+      "updated_at": "2026-10-25T15:23:41Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": false,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": {
+        "tag": "v2.0",
+        "name": "LanDrop v2.0 - 局域网设备发现与传输",
+        "published_at": "2026-10-13",
+        "url": "https://github.com/Azx8788/LanDrop/releases/tag/v2.0"
+      }
     },
     {
       "name": "legado-android5",
@@ -144,12 +172,14 @@
       "description": "Legado Android 5 (API 21) compatibility branch",
       "language": "Kotlin",
       "pushed_at": "2026-10-21T14:14:22Z",
+      "updated_at": "2026-10-21T12:26:16Z",
       "stargazers_count": 1,
       "forks_count": 0,
       "archived": false,
       "fork": false,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "rikkahub-Agent",
@@ -157,12 +187,14 @@
       "description": "RikkaHub is an Android APP that supports for multiple LLM providers.",
       "language": "",
       "pushed_at": "2026-10-14T12:33:53Z",
+      "updated_at": "2026-10-14T14:19:12Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "https://rikka-ai.com",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "translator",
@@ -170,12 +202,19 @@
       "description": "",
       "language": "Kotlin",
       "pushed_at": "2026-10-13T11:20:04Z",
+      "updated_at": "2026-10-12T14:36:11Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": false,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": {
+        "tag": "v0.1.0-debug",
+        "name": "v0.1.0-debug",
+        "published_at": "2026-10-13",
+        "url": "https://github.com/Azx8788/translator/releases/tag/v0.1.0-debug"
+      }
     },
     {
       "name": "overlay-translator",
@@ -183,12 +222,14 @@
       "description": "无需 ROOT 的开源 Android 屏幕实时翻译工具，适合游戏、视觉小说和漫画。支持端侧与云端 OCR、离线 LLM、多种翻译服务和文字朗读（TTS），译文可直接显示在画面上。Open-source no-root Android real-time screen translator for games, visual novels, and manga. Supports on-device and cloud OCR, offline LLMs, multiple translation services, on-screen translations, and text-to-speech (TTS).",
       "language": "",
       "pushed_at": "2026-10-11T14:14:06Z",
+      "updated_at": "2026-10-10T18:49:02Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "AutoClicker",
@@ -196,6 +237,7 @@
       "description": "轻量 Android 自动点击器：多点独立连点 + 拖动定位 + 悬浮窗控制 + 四层紧急停止 + Shizuku 一键授权（无需 Root）",
       "language": "Kotlin",
       "pushed_at": "2026-10-08T12:37:35Z",
+      "updated_at": "2026-12-23T18:02:31Z",
       "stargazers_count": 9,
       "forks_count": 1,
       "archived": false,
@@ -207,7 +249,13 @@
         "autoclicker",
         "kotlin",
         "shizuku"
-      ]
+      ],
+      "release": {
+        "tag": "v1.5.0",
+        "name": "v1.5.0 · 首个正式版",
+        "published_at": "2026-10-08",
+        "url": "https://github.com/Azx8788/AutoClicker/releases/tag/v1.5.0"
+      }
     },
     {
       "name": "gkd",
@@ -215,12 +263,14 @@
       "description": "基于无障碍，高级选择器，订阅规则的自定义屏幕点击安卓应用 | An Android APP with custom screen tapping based on Accessibility, Advanced Selectors, and Subscription Rules",
       "language": "Kotlin",
       "pushed_at": "2026-10-05T03:42:53Z",
+      "updated_at": "2026-11-22T03:25:49Z",
       "stargazers_count": 3,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "https://gkd.li",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "lx-lxwalnut-music-mobile",
@@ -228,12 +278,14 @@
       "description": "基于lx-netease-music-mobile改版，满足个人需求，仅个人自用！！！",
       "language": "TypeScript",
       "pushed_at": "2026-09-27T09:52:37Z",
+      "updated_at": "2026-11-22T03:27:00Z",
       "stargazers_count": 1,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "TranslateAll",
@@ -241,12 +293,14 @@
       "description": "Aliucord 插件：实时自动翻译所有消息（Google/DeepL/AI 引擎 + 翻译缓存）",
       "language": "",
       "pushed_at": "2026-09-16T16:36:31Z",
+      "updated_at": "2026-09-16T16:36:35Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": false,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "PiliPlus",
@@ -254,12 +308,14 @@
       "description": "PiliPlus",
       "language": "Dart",
       "pushed_at": "2026-09-12T01:33:35Z",
+      "updated_at": "2026-09-12T01:33:45Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "dsh-mobile-apk",
@@ -267,12 +323,14 @@
       "description": "dsh 安卓壳 APK——WebView UI + 内嵌 Termux 运行时快照（解压即跑），为dsh本地运行设计的高性能方案",
       "language": "Kotlin",
       "pushed_at": "2026-09-10T11:40:50Z",
+      "updated_at": "2026-09-10T11:41:12Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "",
-      "topics": []
+      "topics": [],
+      "release": null
     },
     {
       "name": "inspect",
@@ -280,12 +338,14 @@
       "description": "GKD 网页端审查工具 | GKD web page accessibility node inspection tool",
       "language": "",
       "pushed_at": "2026-09-08T15:24:43Z",
+      "updated_at": "2026-09-13T16:10:35Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "archived": false,
       "fork": true,
       "homepage": "https://i.gkd.li",
-      "topics": []
+      "topics": [],
+      "release": null
     }
   ]
 }

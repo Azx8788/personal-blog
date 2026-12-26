@@ -27,7 +27,7 @@ jobs:
       - name: Fetch GitHub repos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/fetch-repos.sh data/repos.json
+        run: python3 scripts/fetch-repos.py data/repos.json
 
       - name: Build
         run: hugo --minify --gc

@@ -291,3 +291,5 @@ main { padding-block: clamp(48px, 9vw, 88px); }
   body { font-size: 14.5px; }
   .nav { gap: 12px; }
 }
+
+.repo-release { color: var(--accent); }
