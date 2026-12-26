@@ -1,0 +1,26 @@
+{
+  "name": "8788 写作台",
+  "short_name": "写作台",
+  "description": "手机上写 Markdown，提交到 personal-blog 仓库",
+  "lang": "zh-CN",
+  "start_url": "/write/",
+  "scope": "/write/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "icons": [
+    {
+      "src": "/write/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/write/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

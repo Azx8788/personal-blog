@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FAF9F5">
+<link rel="manifest" href="/write/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/write/icon-180.png">
 <title>写作 · 8788</title>
 <style>
   :root {
@@ -112,6 +114,7 @@
     <div class="brand">8788<span>.</span> 写作台</div>
     <div class="head-links">
       <a href="https://blog.mxy8788.cc.cd" target="_blank" rel="noopener">博客 ↗</a>
+      <button id="install" type="button" hidden style="padding:4px 9px">安装</button>
       <button id="theme" type="button" aria-label="切换主题" style="padding:4px 9px">☾</button>
     </div>
   </div>
@@ -571,6 +574,32 @@
   loadDraft();
   refreshMode();
   if (connected()) setStatus("已连接，草稿会自动存在本机");
+
+  // ---- PWA：安装提示与离线缓存 ----
+  const installBtn = $("install");
+  let deferredPrompt = null;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) {
+    installBtn.hidden = true;
+    els.barInfo.textContent = "已安装 · " + (connected() ? "已连接" : "未连接");
+  }
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.hidden = false;
+  });
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (_) {}
+    installBtn.hidden = true;
+    deferredPrompt = null;
+  });
+  window.addEventListener("appinstalled", () => { installBtn.hidden = true; });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/write/sw.js", { scope: "/write/" }).catch(() => {});
+  }
 })();
 </script>
 </body>
