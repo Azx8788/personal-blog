@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF9F5">
+<title>写作 · 8788</title>
+<style>
+  :root {
+    color-scheme: light;
+    --canvas: #FAF9F5; --surface: #FFFFFF; --ink: #141413;
+    --secondary: #5E5D59; --tertiary: #8A8880; --hairline: #E6E3DA;
+    --accent: #D97757; --accent-soft: rgba(217, 119, 87, .11);
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --canvas: #191918; --surface: #242321; --ink: #F3F0E8;
+    --secondary: #B8B4AA; --tertiary: #858177; --hairline: #3C3933;
+    --accent: #E08A69; --accent-soft: rgba(224, 138, 105, .12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--canvas); color: var(--ink);
+    font-family: var(--sans); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; }
+  .wrap { width: min(100% - 32px, 800px); margin-inline: auto; }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--canvas) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: -.05em; }
+  .brand span { color: var(--accent); }
+  .head-links { display: flex; gap: 14px; font-size: 12px; color: var(--tertiary); align-items: center; }
+  .head-links a:hover { color: var(--accent); }
+  main { padding: 22px 0 10px; }
+  h1 { font-family: var(--serif); font-size: 24px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-family: var(--serif); font-size: 16px; margin: 0 0 12px; }
+  p.sub { margin: 0 0 22px; color: var(--secondary); font-size: 13px; }
+  .card {
+    border: 1px solid var(--hairline); border-radius: 10px;
+    background: var(--surface); padding: 16px; margin-bottom: 16px;
+  }
+  label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--tertiary); margin: 0 0 6px; }
+  input[type=text], input[type=password], input[type=date], textarea {
+    width: 100%; font: inherit; font-size: 14px; color: var(--ink);
+    background: var(--canvas); border: 1px solid var(--hairline); border-radius: 8px;
+    padding: 10px 12px; outline: none; transition: border-color .2s;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 340px; resize: vertical; font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+  .row { display: grid; gap: 12px; margin-bottom: 12px; }
+  @media (min-width: 620px) { .row.two { grid-template-columns: 1fr 1fr; } }
+  .hint { margin: 6px 0 0; color: var(--tertiary); font-size: 11px; line-height: 1.6; }
+  button {
+    font: inherit; font-size: 13px; cursor: pointer;
+    padding: 9px 16px; border-radius: 8px; border: 1px solid var(--hairline);
+    background: var(--surface); color: var(--ink); transition: all .2s;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { opacity: .9; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .tabbar { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tabbar button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+  .status { margin: 10px 0 0; font-size: 12px; color: var(--secondary); min-height: 18px; }
+  .status.err { color: #C0392B; }
+  .status.ok { color: #2E7D32; }
+  details summary { cursor: pointer; color: var(--tertiary); font-size: 12px; }
+  details[open] summary { margin-bottom: 10px; }
+  ol.steps { margin: 0; padding-left: 18px; color: var(--secondary); font-size: 12.5px; }
+  ol.steps li { margin-bottom: 6px; }
+  code { font-family: var(--mono); font-size: .9em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
+    display: flex; gap: 10px; justify-content: flex-end; align-items: center;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--canvas) 94%, transparent);
+    border-top: 1px solid var(--hairline);
+    backdrop-filter: blur(12px);
+  }
+  .bar .grow { flex: 1; font-size: 11px; color: var(--tertiary); }
+  .posts { list-style: none; margin: 0; padding: 0; }
+  .posts li { border-bottom: 1px solid var(--hairline); }
+  .posts button { border: 0; background: none; width: 100%; text-align: left; padding: 10px 0; font-size: 13px; color: var(--secondary); }
+  .posts button:hover { color: var(--accent); }
+  #preview { display: none; }
+  #preview.on { display: block; }
+  #source.off { display: none; }
+  .md h1, .md h2, .md h3 { font-family: var(--serif); line-height: 1.4; margin: 20px 0 8px; }
+  .md h1 { font-size: 22px; } .md h2 { font-size: 18px; } .md h3 { font-size: 16px; }
+  .md p { margin: 0 0 12px; color: var(--secondary); }
+  .md pre { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 12.5px; }
+  .md code { font-family: var(--mono); }
+  .md blockquote { margin: 14px 0; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--secondary); }
+  .md ul, .md ol { padding-left: 20px; color: var(--secondary); }
+  .md img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand">8788<span>.</span> 写作台</div>
+    <div class="head-links">
+      <a href="https://blog.mxy8788.cc.cd" target="_blank" rel="noopener">博客 ↗</a>
+      <button id="theme" type="button" aria-label="切换主题" style="padding:4px 9px">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="setup">
+    <h1>连接 GitHub</h1>
+    <p class="sub">这个页面只做一件事：把 Markdown 提交到 <code>personal-blog</code> 仓库，剩下的构建和上线由 Actions 自动完成。</p>
+
+    <div class="card">
+      <label for="token">精细访问密钥（只存在这台手机的浏览器里）</label>
+      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+      <p class="hint">需要 fine-grained token，仓库只选 <code>personal-blog</code>，权限只要 <code>Contents: Read and write</code>。不填也行，先看看界面。</p>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
+        <button id="save-token" class="primary" type="button">保存并验证</button>
+        <button id="clear-token" type="button">清除</button>
+      </div>
+      <p class="status" id="token-status"></p>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>怎么创建这个密钥（点开看步骤）</summary>
+        <ol class="steps">
+          <li>手机浏览器打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+          <li>Token name 随便写，比如 <code>blog-writer</code></li>
+          <li>Expiration 建议 90 days</li>
+          <li>Repository access 选 <b>Only select repositories</b> → 勾选 <code>personal-blog</code></li>
+          <li>Permissions → Repository permissions → <b>Contents</b> 改成 <b>Read and write</b>（Metadata 会自动勾选只读）</li>
+          <li>Generate token，复制 <code>github_pat_</code> 开头的那串，粘到上面</li>
+        </ol>
+        <p class="hint">这个密钥只能碰这一个仓库，泄露的最坏结果是被改坏博客内容——改回来即可。发现异常可以直接在 GitHub 上撤销。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="editor" hidden>
+    <div class="tabbar">
+      <button id="tab-write" aria-selected="true" type="button">写作</button>
+      <button id="tab-preview" aria-selected="false" type="button">预览</button>
+      <button id="tab-posts" aria-selected="false" type="button">已有文章</button>
+    </div>
+
+    <div id="pane-write">
+      <div class="card">
+        <div class="row two">
+          <div>
+            <label for="title">标题</label>
+            <input id="title" type="text" placeholder="比如：用 Actions 自动部署 Hugo">
+          </div>
+          <div>
+            <label for="slug">文件名（URL 用）</label>
+            <input id="slug" type="text" placeholder="auto-deploy-hugo" spellcheck="false">
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label for="date">日期</label>
+            <input id="date" type="date">
+          </div>
+          <div>
+            <label for="cats">分类（逗号分隔）</label>
+            <input id="cats" type="text" placeholder="建站">
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label for="tags">标签（逗号分隔）</label>
+            <input id="tags" type="text" placeholder="Hugo, Actions">
+          </div>
+          <div>
+            <label for="desc">摘要（可选）</label>
+            <input id="desc" type="text" placeholder="一两句话概括">
+          </div>
+        </div>
+        <label for="source">正文（Markdown）</label>
+        <textarea id="source" placeholder="## 小标题&#10;&#10;正文……"></textarea>
+      </div>
+    </div>
+
+    <div id="pane-preview">
+      <div class="card md" id="preview"></div>
+    </div>
+
+    <div id="pane-posts">
+      <div class="card">
+        <h2>已有文章</h2>
+        <ul class="posts" id="posts"></ul>
+        <p class="status" id="posts-status">点「刷新」读取仓库里的文章。</p>
+        <div style="display:flex; gap:8px; margin-top:10px">
+          <button id="refresh-posts" type="button">刷新</button>
+          <button id="new-post" type="button">新建空白</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="status" id="status"></p>
+  </section>
+</main>
+
+<div class="bar">
+  <span class="grow" id="bar-info">未连接</span>
+  <button id="save-draft" type="button">存草稿</button>
+  <button id="publish" class="primary" type="button" disabled>发布</button>
+</div>
+
+<script>
+(() => {
+  const OWNER = "Azx8788", REPO = "personal-blog", BRANCH = "main", DIR = "content/posts";
+  const TKEY = "8788-blog-token", DKEY = "8788-blog-draft", KEY_MD = "8788-theme";
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    token: $("token"), tokenStatus: $("token-status"), setup: $("setup"), editor: $("editor"),
+    title: $("title"), slug: $("slug"), date: $("date"), cats: $("cats"), tags: $("tags"),
+    desc: $("desc"), source: $("source"), status: $("status"), preview: $("preview"),
+    posts: $("posts"), postsStatus: $("posts-status"), publish: $("publish"),
+    barInfo: $("bar-info"), theme: $("theme"),
+  };
+
+  // 主题
+  const root = document.documentElement;
+  const saved = localStorage.getItem(KEY_MD);
+  if (saved) root.dataset.theme = saved;
+  else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
+  const syncTheme = () => { els.theme.textContent = root.dataset.theme === "dark" ? "☀" : "☾"; };
+  syncTheme();
+  els.theme.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem(KEY_MD, root.dataset.theme);
+    syncTheme();
+  });
+
+  let token = localStorage.getItem(TKEY) || "";
+  let currentSha = null;
+
+  const setStatus = (msg, kind) => {
+    els.status.textContent = msg || "";
+    els.status.className = "status" + (kind ? " " + kind : "");
+  };
+  const setTokenStatus = (msg, kind) => {
+    els.tokenStatus.textContent = msg || "";
+    els.tokenStatus.className = "status" + (kind ? " " + kind : "");
+  };
+
+  const enc = (str) => {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  };
+  const dec = (b64) => {
+    const bin = atob((b64 || "").replace(/\s/g, ""));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  };
+
+  async function api(path, opts = {}) {
+    const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/" + path, {
+      ...opts,
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(opts.body ? { "Content-Type": "application/json" } : {}),
+        ...(opts.headers || {}),
+      },
+    });
+    if (res.status === 401) throw new Error("密钥无效或已过期");
+    if (res.status === 403) throw new Error("权限不足或触发限流，检查 token 的 Contents 权限");
+    if (res.status === 404) throw new Error("找不到仓库或文件（检查 token 是否选中 personal-blog）");
+    if (!res.ok) throw new Error(res.status + " " + (await res.text()).slice(0, 140));
+    return res.status === 204 ? null : res.json();
+  }
+
+  const todayISO = () => {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  };
+
+  const slugify = (s) => (s || "")
+    .toLowerCase().replace(/['"]/g, "")
+    .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+
+  const collect = () => ({
+    title: els.title.value.trim(),
+    slug: (els.slug.value.trim() || slugify(els.title.value)).replace(/\.md$/, ""),
+    date: els.date.value || todayISO(),
+    cats: els.cats.value.trim(),
+    tags: els.tags.value.trim(),
+    desc: els.desc.value.trim(),
+    body: els.source.value,
+  });
+
+  const yamlList = (v) => "[" + v.split(/[,，]/).map((x) => x.trim()).filter(Boolean)
+    .map((x) => '"' + x.replace(/"/g, '\\"') + '"').join(", ") + "]";
+
+  const buildMarkdown = (p) => {
+    const lines = ["---", 'title: "' + p.title.replace(/"/g, '\\"') + '"'];
+    lines.push("date: " + p.date + "T" + new Date().toTimeString().slice(0, 5) + ":00+08:00");
+    if (p.tags) lines.push("tags: " + yamlList(p.tags));
+    if (p.cats) lines.push("categories: " + yamlList(p.cats));
+    if (p.desc) lines.push('description: "' + p.desc.replace(/"/g, '\\"') + '"');
+    lines.push("---", "", p.body.replace(/\s+$/, ""), "");
+    return lines.join("\n");
+  };
+
+  const fillFrom = (text) => {
+    const m = text.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+    if (!m) { els.source.value = text; return; }
+    const fm = m[1], body = m[2];
+    const pick = (k) => {
+      const r = fm.match(new RegExp("^" + k + ":\\s*(.+)$", "m"));
+      return r ? r[1].replace(/^["']|["']$/g, "") : "";
+    };
+    const list = (k) => {
+      const r = fm.match(new RegExp("^" + k + ":\\s*(\\[.*\\])\\s*$", "m"));
+      if (!r) return "";
+      try { return JSON.parse(r[1].replace(/'/g, '"')).join(", "); } catch (_) { return ""; }
+    };
+    els.title.value = pick("title");
+    els.date.value = (pick("date") || "").slice(0, 10);
+    els.tags.value = list("tags");
+    els.cats.value = list("categories");
+    els.desc.value = pick("description");
+    els.source.value = body.replace(/^\n+/, "");
+  };
+
+  // ---- 简易 Markdown 预览 ----
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (s) => s
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+  const render = (md) => {
+    const src = esc(md);
+    const parts = src.split(/```/);
+    let out = "";
+    parts.forEach((part, i) => {
+      if (i % 2) { out += "<pre><code>" + part.replace(/^[a-z]*\n/, "") + "</code></pre>"; return; }
+      const blocks = part.split(/\n{2,}/);
+      for (let b of blocks) {
+        b = b.trim();
+        if (!b) continue;
+        if (/^###\s/.test(b)) { out += "<h3>" + inline(b.replace(/^###\s/, "")) + "</h3>"; continue; }
+        if (/^##\s/.test(b)) { out += "<h2>" + inline(b.replace(/^##\s/, "")) + "</h2>"; continue; }
+        if (/^#\s/.test(b)) { out += "<h1>" + inline(b.replace(/^#\s/, "")) + "</h1>"; continue; }
+        if (/^(-{3,}|_{3,})$/.test(b)) { out += "<hr>"; continue; }
+        if (/^>\s?/m.test(b) && b.split("\n").every((l) => /^>/.test(l))) {
+          out += "<blockquote>" + inline(b.split("\n").map((l) => l.replace(/^>\s?/, "")).join("<br>")) + "</blockquote>";
+          continue;
+        }
+        if (/^[-*]\s/m.test(b) && b.split("\n").every((l) => /^[-*]\s/.test(l))) {
+          out += "<ul>" + b.split("\n").map((l) => "<li>" + inline(l.replace(/^[-*]\s/, "")) + "</li>").join("") + "</ul>";
+          continue;
+        }
+        if (/^\d+\.\s/m.test(b) && b.split("\n").every((l) => /^\d+\.\s/.test(l))) {
+          out += "<ol>" + b.split("\n").map((l) => "<li>" + inline(l.replace(/^\d+\.\s/, "")) + "</li>").join("") + "</ol>";
+          continue;
+        }
+        out += "<p>" + inline(b).replace(/\n/g, "<br>") + "</p>";
+      }
+    });
+    return out;
+  };
+
+  // ---- 界面状态 ----
+  const connected = () => !!token;
+  const refreshMode = () => {
+    els.setup.hidden = connected();
+    els.editor.hidden = !connected();
+    els.publish.disabled = !connected();
+    els.barInfo.textContent = connected() ? "已连接 personal-blog" : "未连接";
+  };
+
+  const tabs = [["tab-write", "pane-write"], ["tab-preview", "pane-preview"], ["tab-posts", "pane-posts"]];
+  const showPane = (active) => {
+    tabs.forEach(([btn, pane]) => {
+      const on = btn === active;
+      $(btn).setAttribute("aria-selected", on ? "true" : "false");
+      $(pane).style.display = on ? "block" : "none";
+    });
+    if (active === "tab-preview") els.preview.innerHTML = render(els.source.value) || "<p>还没有内容。</p>";
+    if (active === "tab-posts") loadPosts();
+  };
+  tabs.forEach(([btn]) => $(btn).addEventListener("click", () => showPane(btn)));
+
+  // ---- 草稿 ----
+  const saveDraft = () => {
+    localStorage.setItem(DKEY, JSON.stringify({ ...collect(), sha: currentSha }));
+    setStatus("草稿已存在本机（" + new Date().toLocaleTimeString() + "）");
+  };
+  const loadDraft = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(DKEY) || "null");
+      if (!d) return;
+      els.title.value = d.title || ""; els.slug.value = d.slug || "";
+      els.date.value = d.date || todayISO(); els.cats.value = d.cats || "";
+      els.tags.value = d.tags || ""; els.desc.value = d.desc || "";
+      els.source.value = d.body || "";
+      currentSha = d.sha || null;
+    } catch (_) {}
+  };
+
+  let draftTimer;
+  const autoSave = () => {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(() => {
+      localStorage.setItem(DKEY, JSON.stringify({ ...collect(), sha: currentSha }));
+    }, 800);
+  };
+
+  // ---- 发布 ----
+  const publish = async () => {
+    const p = collect();
+    if (!p.title) { setStatus("先写个标题", "err"); return; }
+    if (!p.slug) { setStatus("文件名不能为空（建议用英文）", "err"); return; }
+    if (!p.body.trim()) { setStatus("正文还是空的", "err"); return; }
+
+    els.publish.disabled = true;
+    setStatus("正在提交…");
+    try {
+      const path = DIR + "/" + p.slug + ".md";
+      let sha = currentSha;
+      try {
+        const existing = await api("contents/" + encodeURI(path) + "?ref=" + BRANCH);
+        sha = existing.sha;
+      } catch (e) {
+        if (!/404/.test(e.message)) throw e;
+        sha = null;
+      }
+      const res = await api("contents/" + encodeURI(path), {
+        method: "PUT",
+        body: JSON.stringify({
+          message: (sha ? "更新文章：" : "新文章：") + p.title,
+          content: enc(buildMarkdown(p)),
+          branch: BRANCH,
+          ...(sha ? { sha } : {}),
+        }),
+      });
+      currentSha = res.content.sha;
+      localStorage.removeItem(DKEY);
+      setStatus("已提交。Actions 正在构建，约 1 分钟上线 → https://github.com/" + OWNER + "/" + REPO + "/actions", "ok");
+    } catch (e) {
+      setStatus("提交失败：" + e.message, "err");
+    } finally {
+      els.publish.disabled = false;
+    }
+  };
+
+  // ---- 文章列表 ----
+  const loadPosts = async () => {
+    if (!connected()) return;
+    els.postsStatus.textContent = "读取中…";
+    try {
+      const list = await api("contents/" + encodeURI(DIR) + "?ref=" + BRANCH);
+      const files = (Array.isArray(list) ? list : []).filter((f) => f.name.endsWith(".md"));
+      els.posts.innerHTML = "";
+      files.forEach((f) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = f.name.replace(/\.md$/, "");
+        b.addEventListener("click", () => openPost(f.name));
+        li.appendChild(b);
+        els.posts.appendChild(li);
+      });
+      els.postsStatus.textContent = "共 " + files.length + " 篇";
+    } catch (e) {
+      els.postsStatus.textContent = "读取失败：" + e.message;
+    }
+  };
+
+  const openPost = async (name) => {
+    try {
+      const file = await api("contents/" + encodeURI(DIR + "/" + name) + "?ref=" + BRANCH);
+      fillFrom(dec(file.content));
+      els.slug.value = name.replace(/\.md$/, "");
+      currentSha = file.sha;
+      showPane("tab-write");
+      setStatus("已载入 " + name + "，修改后点发布即可覆盖");
+    } catch (e) {
+      setStatus("打开失败：" + e.message, "err");
+    }
+  };
+
+  // ---- 事件 ----
+  $("save-token").addEventListener("click", async () => {
+    const v = els.token.value.trim();
+    if (!v) { setTokenStatus("先把密钥粘贴进来", "err"); return; }
+    token = v;
+    setTokenStatus("验证中…");
+    try {
+      await api("contents/" + encodeURI(DIR) + "?ref=" + BRANCH);
+      localStorage.setItem(TKEY, token);
+      setTokenStatus("连接成功，可以开始写了", "ok");
+      refreshMode();
+      setStatus("已连接", "ok");
+    } catch (e) {
+      token = "";
+      setTokenStatus("连接失败：" + e.message, "err");
+    }
+  });
+
+  $("clear-token").addEventListener("click", () => {
+    localStorage.removeItem(TKEY);
+    token = "";
+    els.token.value = "";
+    setTokenStatus("已清除");
+    refreshMode();
+  });
+
+  $("publish").addEventListener("click", publish);
+  $("save-draft").addEventListener("click", saveDraft);
+  $("refresh-posts").addEventListener("click", loadPosts);
+  $("new-post").addEventListener("click", () => {
+    ["title", "slug", "cats", "tags", "desc", "source"].forEach((k) => { els[k].value = ""; });
+    els.date.value = todayISO();
+    currentSha = null;
+    showPane("tab-write");
+    setStatus("新建文章");
+  });
+
+  ["title", "slug", "date", "cats", "tags", "desc", "source"].forEach((k) => {
+    els[k].addEventListener("input", autoSave);
+  });
+
+  // 自动从标题生成文件名
+  els.title.addEventListener("blur", () => {
+    if (!els.slug.value.trim()) els.slug.value = slugify(els.title.value);
+  });
+
+  // ---- 初始化 ----
+  els.token.value = token;
+  if (!els.date.value) els.date.value = todayISO();
+  loadDraft();
+  refreshMode();
+  if (connected()) setStatus("已连接，草稿会自动存在本机");
+})();
+</script>
+</body>
+</html>

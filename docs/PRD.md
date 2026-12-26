@@ -30,6 +30,7 @@
 | 项目动态 | Star、语言、更新时间、Release | ✅ |
 | 站点联动 | 主页与博客互相入口，共用主题设置 | ✅ |
 | 自动部署 | push 后自动上线 | ✅ |
+| 写作入口 | `/write/` 手机网页写作台，精细密钥只存在浏览器 | ✅ |
 
 ## 3. 技术架构
 
@@ -71,6 +72,7 @@ Cloudflare Tunnel → blog.mxy8788.cc.cd
 
 ## 6. 决策记录
 
+- **写作方式**：不做后台服务、不引入 CMS。`/write/` 是一个纯静态页面，浏览器用 fine-grained token 直接调 GitHub API 提交 Markdown，token 只存 `localStorage`，服务器不接触任何凭据。
 - **发布方式**：纯 Markdown + GitHub。不做后台编辑器；临时修改可用 GitHub 网页版。
 - **语言**：暂不做双语。
 - **联系方式**：只放 GitHub 与 RSS，不放邮箱、电话。

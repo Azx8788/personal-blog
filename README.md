@@ -38,6 +38,8 @@ hugo new content posts/标题.md
 
 front matter 至少要有 `title`、`date`、`description`，`tags` 可选。
 
+手机上也可以写：打开 <https://blog.mxy8788.cc.cd/write/>，粘贴一个只对 `personal-blog` 有 `Contents: Read and write` 权限的 fine-grained token，之后直接在页面里写、点发布即可（提交 → Actions 构建 → 约 1 分钟上线）。
+
 ## GitHub Actions
 
 `.github/workflows/build.yml` 会在推送后自动构建，并把产物作为 artifact 上传。想让它顺便部署到服务器，把工作流里注释掉的 deploy 步骤打开，并在仓库 Secrets 里配置：
