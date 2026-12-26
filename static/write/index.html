@@ -294,11 +294,25 @@
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   };
 
-  const slugify = (s) => (s || "")
-    .toLowerCase().replace(/['"]/g, "")
-    .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60);
+  const tzOffset = () => {
+    const m = -new Date().getTimezoneOffset();
+    const sign = m >= 0 ? "+" : "-";
+    const hh = String(Math.floor(Math.abs(m) / 60)).padStart(2, "0");
+    const mm = String(Math.abs(m) % 60).padStart(2, "0");
+    return sign + hh + ":" + mm;
+  };
+
+  const slugify = (s) => {
+    const base = (s || "")
+      .toLowerCase().replace(/['"]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60);
+    if (base) return base;
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return "post-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  };
 
   const collect = () => ({
     title: els.title.value.trim(),
@@ -315,7 +329,7 @@
 
   const buildMarkdown = (p) => {
     const lines = ["---", 'title: "' + p.title.replace(/"/g, '\\"') + '"'];
-    lines.push("date: " + p.date + "T" + new Date().toTimeString().slice(0, 5) + ":00+08:00");
+    lines.push("date: " + p.date + "T" + new Date().toTimeString().slice(0, 5) + ":00" + tzOffset());
     if (p.tags) lines.push("tags: " + yamlList(p.tags));
     if (p.cats) lines.push("categories: " + yamlList(p.cats));
     if (p.desc) lines.push('description: "' + p.desc.replace(/"/g, '\\"') + '"');
