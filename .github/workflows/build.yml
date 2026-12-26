@@ -3,7 +3,14 @@ name: build
 on:
   push:
     branches: [main]
+  schedule:
+    # 每 6 小时刷新一次 GitHub 数据，顺便重新部署
+    - cron: "0 */6 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: site
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -17,6 +24,11 @@ jobs:
           hugo-version: "0.123.7"
           extended: false
 
+      - name: Fetch GitHub repos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/fetch-repos.sh data/repos.json
+
       - name: Build
         run: hugo --minify --gc
 
@@ -26,18 +38,16 @@ jobs:
           name: site
           path: public
 
-      # 想让它直接部署到服务器，再打开下面这段，并配置两个 secrets：
-      #   SSH_KEY  —— 部署用的私钥
-      #   SSH_HOST —— 服务器的地址
-      # 然后把服务器上 /var/www/blog 的属主留给 root，用 root 覆盖文件。
-      #
-      # - name: Deploy to server
-      #   env:
-      #     SSH_KEY: ${{ secrets.SSH_KEY }}
-      #     SSH_HOST: ${{ secrets.SSH_HOST }}
-      #   run: |
-      #     install -m 700 -d ~/.ssh
-      #     printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-      #     chmod 600 ~/.ssh/id_ed25519
-      #     ssh-keyscan -p "${{ secrets.SSH_PORT || 29213 }}" "$SSH_HOST" >> ~/.ssh/known_hosts
-      #     rsync -avz --delete -e "ssh -p ${{ secrets.SSH_PORT || 29213 }}" public/ root@"$SSH_HOST":/var/www/blog/
+      - name: Deploy to server
+        if: github.ref == 'refs/heads/main'
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete -e "ssh -p $SSH_PORT" public/ "root@$SSH_HOST:/var/www/blog/"
+          echo "deployed to $SSH_HOST"

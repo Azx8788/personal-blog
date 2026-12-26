@@ -2,6 +2,7 @@
 title: "把主页搬到了自己的服务器上"
 date: 2026-12-26T21:40:00+08:00
 tags: ["建站", "Cloudflare", "nginx"]
+categories: ["建站"]
 description: "一次从 Cloudflare Worker 到自己服务器的迁移，顺便踩了几个坑。"
 ---
 

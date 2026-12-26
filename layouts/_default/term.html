@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="kicker">TAG</p>
+  <h1>#{{ .Title }}</h1>
+  <p class="lead">共 {{ len .Pages }} 篇文章。<a class="more" href="/tags/">查看全部标签 →</a></p>
+</section>
+<div class="post-list">
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "post-item.html" . }}
+  {{ end }}
+</div>
+{{ end }}

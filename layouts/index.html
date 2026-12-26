@@ -3,15 +3,43 @@
   <p class="kicker">BLOG <span>/</span> 随笔与折腾记录</p>
   <h1>{{ site.Title }}</h1>
   <p class="lead">{{ site.Params.description }}</p>
+  <p class="hero-links">
+    <a class="btn" href="https://mxy8788.cc.cd">个人主页 ↗</a>
+    <a class="btn" href="{{ site.Params.github }}">GitHub ↗</a>
+  </p>
 </section>
 
 <div class="section-head">
-  <h2>全部文章</h2>
-  <span class="count">{{ len (where site.RegularPages "Type" "posts") }} 篇</span>
+  <h2>最新文章</h2>
+  <a class="more" href="/archives/">全部 {{ len (where site.RegularPages "Type" "posts") }} 篇 →</a>
 </div>
 <div class="post-list">
-  {{ range (where site.RegularPages "Type" "posts").ByDate.Reverse }}
+  {{ range first 5 (where site.RegularPages "Type" "posts").ByDate.Reverse }}
     {{ partial "post-item.html" . }}
   {{ end }}
 </div>
+
+{{ $repos := dict }}
+{{ with site.Data.repos }}
+  {{ $repos = .repos }}
+{{ end }}
+{{ with $repos }}
+<div class="section-head" id="projects">
+  <h2>精选项目</h2>
+  <a class="more" href="/projects/">全部仓库 →</a>
+</div>
+<ul class="mini-repos">
+  {{ range site.Params.pinned }}
+    {{ range where $repos "name" . }}
+      <li>
+        <a href="{{ .html_url }}" target="_blank" rel="noopener noreferrer">
+          <span class="mini-name">{{ .name }}</span>
+          <span class="mini-desc">{{ .description | truncate 60 }}</span>
+          <span class="mini-meta">{{ with .language }}{{ . }} · {{ end }}★{{ .stargazers_count }}</span>
+        </a>
+      </li>
+    {{ end }}
+  {{ end }}
+</ul>
+{{ end }}
 {{ end }}

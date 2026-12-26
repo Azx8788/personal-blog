@@ -2,6 +2,7 @@
 title: "Cloudflare Tunnel 到底在干什么"
 date: 2026-12-26T21:10:00+08:00
 tags: ["网络", "Cloudflare"]
+categories: ["网络"]
 description: "不需要公网 IP、不需要开放端口，也能把本机服务挂到域名上。"
 ---
 

@@ -1,0 +1,4 @@
+{{- $type := .Get "type" | default "info" -}}
+<div class="note note-{{ $type }}">
+  {{ .Inner | markdownify }}
+</div>

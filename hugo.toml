@@ -5,12 +5,20 @@ title = "8788 的博客"
 enableRobotsTXT = true
 summaryLength = 40
 
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
 [params]
   description = "记录折腾、踩坑，以及一些还没想明白的问题。"
   author = "8788"
+  github = "https://github.com/Azx8788"
+  mainSite = "https://mxy8788.cc.cd"
+  # 主页项目墙里置顶的仓库名，按顺序显示
+  pinned = ["opencode-plus", "AutoClicker", "BiliTerminal-RE", "LanDrop"]
 
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "JSON"]
 
 [markup.goldmark.renderer]
   unsafe = true
@@ -19,7 +27,7 @@ summaryLength = 40
   noClasses = false
   lineNos = false
 
-[[menus.main]]
-  name = "主页"
-  url = "https://mxy8788.cc.cd"
-  weight = 10
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false

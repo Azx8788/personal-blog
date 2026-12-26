@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="kicker">SEARCH</p>
+  <h1>搜索</h1>
+  <p class="lead">输入关键词，匹配标题、摘要和正文。</p>
+</section>
+
+<div class="search-box">
+  <input id="search-input" type="search" placeholder="比如：Cloudflare、nginx、Hugo…" autocomplete="off" aria-label="搜索文章">
+</div>
+<p class="search-status" id="search-status">输入关键词开始搜索</p>
+<div class="post-list" id="search-results"></div>
+
+<script src="/js/search.js?v=2" defer></script>
+{{ end }}

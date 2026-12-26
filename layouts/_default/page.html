@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="post post-single">
+  <header class="post-header">
+    <p class="kicker">{{ .Section | upper }}</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}

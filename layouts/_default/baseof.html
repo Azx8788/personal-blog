@@ -4,30 +4,12 @@
   {{ partial "head.html" . }}
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
   {{ partial "header.html" . }}
   <main class="wrap">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const btn = document.getElementById("theme-toggle");
-      const sync = () => {
-        if (!btn) return;
-        btn.textContent = root.dataset.theme === "dark" ? "☀" : "☾";
-        btn.setAttribute("aria-label", root.dataset.theme === "dark" ? "切换到浅色" : "切换到深色");
-      };
-      sync();
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const next = root.dataset.theme === "dark" ? "light" : "dark";
-          root.dataset.theme = next;
-          try { localStorage.setItem("8788-theme", next); } catch (_) {}
-          sync();
-        });
-      }
-    })();
-  </script>
+  <script src="/js/app.js?v=2" defer></script>
 </body>
 </html>

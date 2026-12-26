@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="kicker">ARCHIVE</p>
+  <h1>归档</h1>
+  <p class="lead">按时间倒序排列，共 {{ len (where site.RegularPages "Type" "posts") }} 篇。</p>
+</section>
+
+{{ range (where site.RegularPages "Type" "posts").ByDate.Reverse.GroupByDate "2006" }}
+<section class="archive-year">
+  <h2>{{ .Key }}</h2>
+  <ul>
+    {{ range .Pages }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+        <span>{{ .Title }}</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}
