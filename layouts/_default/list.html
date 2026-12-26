@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="kicker">{{ .Section | upper }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lead prose">{{ . }}</div>{{ end }}
+</section>
+<div class="post-list">
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "post-item.html" . }}
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,25 @@
+baseURL = "https://blog.mxy8788.cc.cd/"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh"
+title = "8788 的博客"
+enableRobotsTXT = true
+summaryLength = 40
+
+[params]
+  description = "记录折腾、踩坑，以及一些还没想明白的问题。"
+  author = "8788"
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  noClasses = false
+  lineNos = false
+
+[[menus.main]]
+  name = "主页"
+  url = "https://mxy8788.cc.cd"
+  weight = 10

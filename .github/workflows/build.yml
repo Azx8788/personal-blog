@@ -1,0 +1,43 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.123.7"
+          extended: false
+
+      - name: Build
+        run: hugo --minify --gc
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: public
+
+      # 想让它直接部署到服务器，再打开下面这段，并配置两个 secrets：
+      #   SSH_KEY  —— 部署用的私钥
+      #   SSH_HOST —— 服务器的地址
+      # 然后把服务器上 /var/www/blog 的属主留给 root，用 root 覆盖文件。
+      #
+      # - name: Deploy to server
+      #   env:
+      #     SSH_KEY: ${{ secrets.SSH_KEY }}
+      #     SSH_HOST: ${{ secrets.SSH_HOST }}
+      #   run: |
+      #     install -m 700 -d ~/.ssh
+      #     printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+      #     chmod 600 ~/.ssh/id_ed25519
+      #     ssh-keyscan -p "${{ secrets.SSH_PORT || 29213 }}" "$SSH_HOST" >> ~/.ssh/known_hosts
+      #     rsync -avz --delete -e "ssh -p ${{ secrets.SSH_PORT || 29213 }}" public/ root@"$SSH_HOST":/var/www/blog/

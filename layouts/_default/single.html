@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header">
+    <p class="kicker">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
+      <span>/</span> 约 {{ .ReadingTime }} 分钟
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.tags }}
+    <p class="tags">{{ range . }}<span>#{{ . }}</span>{{ end }}</p>
+    {{ end }}
+  </header>
+
+  <div class="prose">{{ .Content }}</div>
+
+  <footer class="post-footer">
+    <a href="{{ "/" | relURL }}">← 返回文章列表</a>
+  </footer>
+</article>
+{{ end }}

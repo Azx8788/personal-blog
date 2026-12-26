@@ -1,0 +1,7 @@
+<article class="post-item">
+  <a class="post-link" href="{{ .RelPermalink }}">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <h2>{{ .Title }}</h2>
+    {{ with .Summary }}<p>{{ . | plainify | truncate 90 }}</p>{{ end }}
+  </a>
+</article>
